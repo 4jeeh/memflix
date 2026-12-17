@@ -1,142 +1,116 @@
 <div align="center">
 
-# 🎬 MEMFLIX
+<img src="images/favicon.svg" width="64" alt="Memflix icon" />
 
-**Universal Memory & Celebration Streaming Platform in Authentic Netflix UI**
+<h1>Memflix</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-E50914.svg?style=for-the-badge&labelColor=141414)](./LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5)
-[![CSS3](https://img.shields.io/badge/CSS3_Streaming_UI-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=141414)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
-<p align="center">
-  <em>"Turn any birthday, milestone, or friendship anthology into an interactive 4K celebration streaming special—personalized instantaneously via URL parameters."</em>
+<p>
+  Zero-backend celebration and memory showcase built with a streaming catalog interface and URL-based personalization.
 </p>
 
-[🔗 **URL Customization Guide**](#-dynamic-url-customization) · [🚀 **Quick Start**](#-quick-start-local-development)
+<p>
+  <a href="index.html"><img src="https://img.shields.io/badge/HTML5-SPA-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5 SPA" /></a>
+  <a href="css/style.css"><img src="https://img.shields.io/badge/CSS3-Streaming_UI-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3 Streaming UI" /></a>
+  <a href="js/app.js"><img src="https://img.shields.io/badge/JavaScript-Vanilla_ES-F7DF1E?style=flat-square&logo=javascript&logoColor=141414" alt="Vanilla JavaScript" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-E50914?style=flat-square" alt="License MIT" /></a>
+</p>
+
+<p>
+  <a href="#features">Features</a> &middot;
+  <a href="#url-parameters">URL Parameters</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#project-structure">Project Structure</a> &middot;
+  <a href="#license">License</a>
+</p>
 
 </div>
 
----
+Memflix is a static single-page web application written in HTML5, CSS3, and vanilla JavaScript. Visitors can enter with one click through the Guest Access button or open a customized link with query parameters (`?name=`, `?title=`, `?age=`) to personalize profiles, hero metadata, synopses, and the finale tribute without editing code or running a backend.
 
-## ✨ Overview
+## Features
 
-**Memflix** is a zero-backend, universal memory and celebration streaming web application crafted in the authentic **Netflix Streaming UI** aesthetic: **Pitch Black (`#141414` & `#000000`)**, **Official Netflix Red (`#E50914`)**, and **Muted Gray (`#AAAAAA`)**, paired with **Bebas Neue** display typography and **Plus Jakarta Sans / Inter** UI controls.
+- Dark streaming interface styled with `#141414` and `#000000` backgrounds, `#E50914` primary red accents, `#46D369` match indicators, `Bebas Neue` display headings, and `Plus Jakarta Sans` / `Inter` body text.
+- One-click **Guest Access / One-Click Demo** entry on the sign-in screen so visitors do not need credentials to explore the app.
+- Interactive profile selector (`Who's Watching?`) with four viewer profiles (`Guest of Honor` dynamically labeled via `?name=`, `Inner Circle`, `Family & VIPs`, and `Guest Viewer`) and synthesized transition audio.
+- Full-width billboard hero featuring a `TOP 10 TODAY` badge, `Play` action, and `More Info` details drawer.
+- Three horizontal 16:9 widescreen rows: `Season Highlights` (six episode cards: *The Golden Hour*, *Midnight Cinema Club*, *Main Character Energy*, *Coffee & Unscripted Plans*, *A Table for the Crew*, and *Starlight & New Horizons* with hover zoom, runtime labels, progress bars, and synopses), `Top 10 Moments Today` (ranked cards `1` to `5`), and `My List` (interactive session watchlist).
+- Built-in 4-chapter visual story player and an HTML5 Canvas finale fireworks sequence backed by an ambient audio track (`audio/ambient-theme.mp3`).
+- In-app **Personalize URL** composer in the top bar for updating parameters live and copying a shareable link.
 
-Anyone visiting from GitHub can jump straight in via the **Guest Access / One-Click Demo** button on the sign-in screen—no password guessing required—or personalize the entire platform on the fly using URL query parameters (`?name=Name&title=Special+Title&age=20`).
+## URL Parameters
 
----
+Customize the recipient, feature title, and milestone age by appending query parameters to the URL:
 
-## 🎨 Authentic Streaming UI Highlights
-
-- **Official Netflix Color System & Typography:**
-  - **Pitch Black Canvas:** `#141414` & `#000000`
-  - **Official Netflix Red:** `#E50914` (`M` series ribbon, `TOP 10` badge, progress bars, and primary CTAs)
-  - **Muted Gray Metadata:** `#AAAAAA` paired with `#46D369` (`99% Match` indicator)
-  - **Typography:** `Bebas Neue` for the brand wordmark, billboard hero title, and episode headers; `Plus Jakarta Sans` & `Inter` for synopses and interface labels.
-- **Guest Access / One-Click Demo:** Instant one-click entry from the Sign-In screen (`▶ Guest Access / One-Click Demo`) so evaluators and visitors never need to guess a password.
-- **Interactive "Who's Watching?" Profile Selector:** Four viewer profiles (`Guest of Honor` dynamically named via `?name=`, `Inner Circle`, `Family & VIPs`, and `Guest Viewer`) with synthesized `TUDUM` sound effects.
-- **Cinematic Billboard Hero:** Wide banner with multi-layered dark bottom vignette, **TOP 10 TODAY** badge, thick white **Play** button, and semi-transparent **More Info** button.
-- **16:9 Widescreen Horizontal Row Carousels:**
-  - **Season Highlights (Official Episode Guide):** Six 16:9 widescreen episode cards with smooth hover zoom, runtime badges, red playback progress bars, and full episode synopses.
-  - **Top 10 Moments Today:** Widescreen cards paired with giant outlined rank numerals (`1`–`5`).
-  - **My List (Saved Celebration Specials):** Interactive watchlist where users can add or remove episodes dynamically.
-- **Interactive Cinema Featurette Player & Finale Fireworks:** Built-in 4-chapter widescreen visual story reel and an HTML5 Canvas finale fireworks show—requiring zero heavy video files.
-
----
-
-## 🔗 Dynamic URL Customization
-
-Personalize **Memflix** for any recipient, occasion, or milestone age by appending URL query parameters:
-
-| Parameter | Description | Default Fallback (When Omitted) | Example |
+| Parameter | Purpose | Default Fallback | Example |
 | :--- | :--- | :--- | :--- |
-| `?name=` | Honoree's name displayed in the primary profile, starring credits, synopsis, and grand finale | `Guest of Honor` / `YOU` | `?name=Alex` |
-| `?title=` | Main feature title displayed on the Billboard Hero and Cinema Player | `The Celebration Special` | `?title=The+Birthday+Special` |
-| `?age=` | Milestone age or season number displayed in metadata badges and finale tribute | `LIMITED SERIES` / `ALL AGES` | `?age=20` |
+| `?name=` | Honoree name shown in the primary profile, credits, synopsis, and finale | `Guest of Honor` / `YOU` | `?name=Alex` |
+| `?title=` | Main feature title shown on the billboard hero and player | `The Celebration Special` | `?title=The+Birthday+Special` |
+| `?age=` | Milestone age or season number shown in metadata badges and finale | `LIMITED SERIES` / `ALL AGES` | `?age=20` |
 
-### Example Shareable Links
+### Example URLs
 
-- **Universal Default (No Parameters):**
+- Universal default:
   ```text
-  https://<your-username>.github.io/memflix/
+  http://localhost:8080/
   ```
-  *Displays **"The Celebration Special"** with a warm universal celebration synopsis.*
-
-- **Personalized Celebration Link:**
+- Personalized celebration:
   ```text
-  https://<your-username>.github.io/memflix/?name=Alex&title=The+Birthday+Special&age=20
+  http://localhost:8080/?name=Alex&title=The+Birthday+Special&age=20
   ```
-  *Displays **"THE BIRTHDAY SPECIAL"**, starring **Alex**, with **SEASON 20 • MILESTONE EDITION** badges.*
 
-- **Built-In URL Studio:**
-  Click **Personalize URL** in the top navigation bar at any time to customize `name`, `title`, and `age` interactively and copy the generated link in one click.
+## Tech Stack
 
----
+| Layer | Technology |
+| :--- | :--- |
+| Structure | Single-page HTML5 (`index.html`) |
+| Styling | Custom CSS3 (`css/style.css`), Google Fonts (`Bebas Neue`, `Plus Jakarta Sans`, `Inter`) |
+| Logic & Effects | Vanilla JavaScript (`js/app.js`), HTML5 Canvas fireworks, Web Audio API + MP3 playback |
+| Build & Backend | None required (static files only) |
 
-## 📂 Project Structure
+## Quickstart
+
+Clone the repository and serve the directory over HTTP:
+
+```bash
+git clone https://github.com/4jeeh/memflix.git
+cd memflix
+python -m http.server 8080
+```
+
+Open `http://localhost:8080` for the default view, or `http://localhost:8080/?name=Alex&title=The+Birthday+Special&age=20` for a personalized session.
+
+### Deploying to GitHub Pages
+
+1. Push the repository to GitHub (`https://github.com/4jeeh/memflix`).
+2. Open **Settings > Pages** and select **Deploy from a branch** (`main`, `/ (root)`).
+3. Once published, access the site at `https://4jeeh.github.io/memflix/` with optional query parameters.
+
+## Project Structure
 
 ```text
 memflix/
 ├── audio/
-│   └── ambient-theme.mp3           # Lightweight celebration ambient soundtrack (~500 KB)
+│   └── ambient-theme.mp3           # Ambient celebration soundtrack
 ├── css/
-│   └── style.css                   # Authentic Netflix Streaming UI design system (#141414, #E50914)
+│   └── style.css                   # Streaming UI layout, tokens, and responsive rules
 ├── images/
-│   ├── candlelight-dinner.jpg      # 16:9 widescreen episode artwork (Ep 5: A Table for the Crew)
-│   ├── celestial-aurora.jpg        # 16:9 widescreen episode artwork (Ep 6: Starlight & New Horizons)
-│   ├── cinema-night.jpg            # 16:9 widescreen episode artwork (Ep 2: Midnight Cinema Club)
-│   ├── cozy-cafe.jpg               # 16:9 widescreen episode artwork (Ep 4: Coffee & Unscripted Plans)
-│   ├── favicon.svg                 # Custom Netflix-style 'M' ribbon vector icon
-│   ├── golden-sunset.jpg           # 16:9 widescreen episode artwork (Ep 1: The Golden Hour)
-│   ├── midnight-fireworks.jpg      # Sign-In & Finale widescreen backdrop
-│   ├── sparkler-celebration.jpg    # Billboard Hero & Ep 3 widescreen artwork
-│   └── starry-sky.jpg              # Ambient widescreen background asset
+│   ├── candlelight-dinner.jpg      # Episode artwork
+│   ├── celestial-aurora.jpg        # Episode artwork
+│   ├── cinema-night.jpg            # Episode artwork
+│   ├── cozy-cafe.jpg               # Episode artwork
+│   ├── favicon.svg                 # Custom vector brand icon
+│   ├── golden-sunset.jpg           # Episode artwork
+│   ├── midnight-fireworks.jpg      # Sign-in and finale backdrop
+│   ├── sparkler-celebration.jpg    # Hero and episode artwork
+│   └── starry-sky.jpg              # Ambient background asset
 ├── js/
-│   └── app.js                      # URL parser, SPA router, 16:9 carousels, cinema player & fireworks
-├── .gitignore                      # Standard web Git ignore rules
-├── index.html                      # Main SPA entry point (Login, Profiles, Browse, Player, Finale)
-├── LICENSE                         # Official MIT License
-└── README.md                       # Project documentation
+│   └── app.js                      # URL parser, SPA navigation, carousels, player, and fireworks
+├── index.html                      # Main SPA entry point
+├── LICENSE                         # MIT License
+└── README.md
 ```
 
----
+## License
 
-## 🚀 Quick Start (Local Development)
-
-**Memflix** is built with pure HTML5, CSS3, and Vanilla JavaScript—zero build steps or external dependencies required.
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/4jeeh/memflix.git
-   cd memflix
-   ```
-
-2. **Start a local HTTP server:**
-   ```bash
-   # Using Python 3
-   python -m http.server 8080
-   ```
-   *(Or use `npx serve .` / VS Code Live Server)*
-
-3. **Open in your browser:**
-   - Universal Default: `http://localhost:8080`
-   - Personalized Demo: `http://localhost:8080/?name=Alex&title=The+Birthday+Special&age=20`
-
----
-
-## 🌐 Deploying to GitHub Pages
-
-1. Push the repository to GitHub (`https://github.com/4jeeh/memflix`).
-2. Navigate to **Settings** → **Pages** in your GitHub repository.
-3. Under **Build and deployment**, select **Deploy from a branch** (`main` / `/ (root)`).
-4. Your live streaming platform will be published at:
-   ```text
-   https://<your-username>.github.io/memflix/
-   ```
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for full details.
+Released under the [MIT License](LICENSE).
