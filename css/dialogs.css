@@ -1,0 +1,115 @@
+dialog {
+  max-height: 100dvh;
+  border: none;
+  padding: 0;
+  color: inherit;
+  background: var(--paper);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #211e19b8 }
+#viewer {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  background: #191815;
+  color: var(--print);
+}
+.viewer-inner {
+  width: min(100% - 2 * var(--gutter), 1260px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+#viewer .bar { padding: 12px 0 }
+#viewer button:is(:hover, [aria-pressed=true]):enabled { color: #ffc6a0 }
+#viewer .icon:hover:enabled { color: white }
+#scene, #letter { text-align: center; margin: auto; width: 100%; padding-bottom: 16px }
+#frame {
+  height: min(56dvh, 680px);
+  background: transparent;
+  grid-template-rows: 100%;
+}
+#frame img { object-fit: contain }
+#frame .missing { color: var(--print) }
+.scene-copy { margin: 20px auto; max-width: 64ch }
+#position { color: #dfbc91; font-variant-numeric: tabular-nums; font-size: 14px }
+#sceneTitle { margin: 8px auto }
+#sceneText { color: #e3ddd0; white-space: pre-line }
+.controls { display: flex; gap: 24px; justify-content: center; align-items: center }
+#toggle { height: 52px; width: 52px; color: var(--ink); background: var(--print) }
+#toggle:enabled:hover { background: var(--red); color: white }
+#skip { margin-top: 10px }
+#letter article {
+  max-width: 620px;
+  margin: 16px auto;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper);
+  padding: clamp(24px, 6vw, 64px);
+}
+#greeting, #signature { color: var(--red) }
+#message { white-space: pre-line; margin: 24px auto; font: 400 19px/1.65 var(--display) }
+#signature { font-size: 40px; text-align: right }
+#letter .actions { justify-content: center }
+@media (prefers-reduced-motion: no-preference) {
+  #frame img, #letter article { animation: develop .55s ease-out }
+  @keyframes develop { from { opacity: .45; transform: translateY(5px) } }
+}
+@media (max-width: 760px), (max-height: 740px) {
+  #frame { height: min(44dvh, 66vw) }
+  .scene-copy { margin: 12px auto }
+  #sceneTitle { font-size: 26px }
+  #viewer .bar { padding: 6px 0 }
+}
+@media (max-height: 540px) and (min-width: 640px) {
+  #scene { display: grid; grid-template-columns: 54% 1fr; column-gap: 20px }
+  #frame { height: 70dvh; grid-row: span 3 }
+}
+
+#editor { width: min(100%, 680px); max-width: none; max-height: 92dvh; padding: 0 clamp(20px, 4vw, 40px) }
+#editor .bar { position: sticky; top: 0; background: var(--paper); padding: 16px 0; border-bottom: 1px solid var(--line); z-index: 1 }
+#editor h2 { font-size: 28px }
+#editor h3 { margin-top: 32px; font-size: 24px }
+#editor p { font-size: 15px; color: var(--muted); margin-top: 12px }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px }
+label { display: block; margin: 16px 0 0; font-size: 14px; font-weight: 600; min-width: 0 }
+input, textarea, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  font: 400 16px/1.4 DM, sans-serif;
+  background: var(--print);
+  border: 1px solid #948d80;
+  border-radius: 4px;
+  display: block;
+  margin-top: 5px;
+  scroll-margin-block: 100px 110px;
+}
+textarea { resize: vertical }
+details { border-bottom: 1px solid var(--line) }
+details[open] { padding-bottom: 16px }
+summary { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px 0; scroll-margin: 90px }
+summary::-webkit-details-marker { display: none }
+summary svg { margin-left: auto }
+details[open] summary svg { transform: rotate(-90deg) }
+.row-title { font-weight: 600; line-height: 1.25 }
+.share { position: sticky; bottom: 0; padding-bottom: 12px; background: var(--paper); border-top: 1px solid var(--line); margin-top: 20px }
+#feedback:empty { display: none }
+.remove { margin-left: auto }
+.row-tools { display: flex; align-items: center; gap: 8px }
+summary .picture { width: 92px; height: 64px; flex: none }
+summary .missing { font-size: 12px; padding: 0 }
+.remove, #add, #editor #feedback { color: var(--red) }
+#add { margin-top: 8px }
+#editor .actions { margin-top: 16px }
+@media (max-height: 520px) {
+  #editor .bar, #editor .share { position: static }
+}
+@media (max-width: 540px) {
+  #editor { max-height: 100dvh }
+  .fields { grid-template-columns: 100% }
+  #editor .actions { justify-content: space-between }
+  summary .picture { width: 70px }
+}

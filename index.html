@@ -1,673 +1,151 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Memflix - Universal Memory &amp; Celebration Streaming Platform</title>
-    <meta
-      name="description"
-      content="Memflix is an interactive Netflix-inspired celebration and memory streaming platform. Personalize any milestone via URL parameters (?name=Name&title=Special+Title&age=20)."
-    />
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body data-ui="streaming-app">
-    <!-- Ambient Background Audio -->
-    <audio id="bgm" loop preload="auto">
-      <source src="audio/ambient-theme.mp3" type="audio/mpeg" />
-    </audio>
-
-    <!-- Top Navigation Bar (Visible on Profiles, Browse, Player, Finale) -->
-    <header class="nf-header" id="mainHeader" style="display: none" data-ui="navbar">
-      <div class="nf-header-left">
-        <a href="#browse" class="nf-brand" id="brandLogoBtn" aria-label="Memflix Home">
-          <span class="nf-brand-text">MEMFLIX</span>
-        </a>
-        <nav class="nf-nav" id="mainNav" aria-label="Primary Streaming Navigation">
-          <button type="button" class="nf-nav-link active" data-nav="home">Home</button>
-          <button type="button" class="nf-nav-link" data-nav="episodes">Episodes</button>
-          <button type="button" class="nf-nav-link" data-nav="top10">Top 10 Today</button>
-          <button type="button" class="nf-nav-link" data-nav="mylist">
-            My List <span class="nf-nav-count" id="myListCountBadge">4</span>
-          </button>
-          <button type="button" class="nf-nav-link" data-nav="finale">Grand Finale</button>
-        </nav>
-      </div>
-
-      <div class="nf-header-right">
-        <button
-          type="button"
-          class="nf-pill-btn"
-          id="openCustomizerBtn"
-          title="Personalize URL parameters (?name=Name&title=Special+Title&age=20)"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <span>Personalize URL</span>
-        </button>
-
-        <button
-          type="button"
-          class="nf-icon-btn"
-          id="musicToggle"
-          aria-label="Toggle Background Soundtrack"
-          title="Toggle Background Soundtrack"
-        >
-          <svg id="iconSoundOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display: none" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg id="iconSoundOff" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-          <span class="nf-audio-label" id="audioStatusLabel">Sound Off</span>
-        </button>
-
-        <button
-          type="button"
-          class="nf-profile-chip"
-          id="headerProfileBtn"
-          title="Switch Viewer Profile"
-        >
-          <span class="nf-profile-chip-avatar" id="activeProfileDot"></span>
-          <span class="nf-profile-chip-name" id="activeProfileLabel">Guest of Honor</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-            <path d="M7 10l5 5 5-5z"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <main id="appRoot" data-ui="main-shell">
-      <!-- =========================================================
-           SCREEN 1: LOGIN PAGE (#page-login)
-      ========================================================== -->
-      <section id="page-login" class="page active" aria-labelledby="loginHeading">
-        <div class="login-backdrop" style="background-image: url('images/midnight-fireworks.jpg')"></div>
-        <div class="login-vignette"></div>
-
-        <div class="login-topbar">
-          <div class="nf-brand">
-            <span class="nf-brand-text">MEMFLIX</span>
-          </div>
-          <div class="login-topbar-actions">
-            <span class="login-platform-tag">Original Celebration Streaming</span>
-          </div>
-        </div>
-
-        <div class="login-stage">
-          <div class="login-card">
-            <h1 id="loginHeading" class="login-title">Sign In</h1>
-            <p class="login-subtitle" id="loginPersonalSubtitle">
-              Stream curated memories, milestone episodes, and celebration specials in 4K HDR.
-            </p>
-
-            <!-- Primary One-Click Guest Access for GitHub Evaluators & Visitors -->
-            <button type="button" class="btn-guest-demo" id="guestAccessBtn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z"></path>
-              </svg>
-              <span>Guest Access / One-Click Demo</span>
-            </button>
-
-            <div class="login-divider">
-              <span>Or sign in with account</span>
-            </div>
-
-            <form id="loginForm" novalidate>
-              <div class="nf-field">
-                <label for="loginEmail" class="nf-label">Email or Celebration ID</label>
-                <input
-                  type="text"
-                  id="loginEmail"
-                  name="email"
-                  value="guest@memflix.stream"
-                  placeholder="Enter email or celebration ID"
-                  autocomplete="username"
-                  required
-                />
-              </div>
-              <div class="nf-field">
-                <label for="loginPassword" class="nf-label">Access Passcode</label>
-                <input
-                  type="password"
-                  id="loginPassword"
-                  name="password"
-                  value="celebrate2026"
-                  placeholder="Enter any passcode"
-                  autocomplete="current-password"
-                  required
-                />
-              </div>
-
-              <button type="submit" class="btn-nf-red login-submit-btn">
-                Sign In to Stream
-              </button>
-            </form>
-
-            <div class="login-meta-row">
-              <label class="login-remember">
-                <input type="checkbox" checked />
-                <span>Remember my pass</span>
-              </label>
-              <button type="button" class="login-link-btn" id="loginCustomizeBtn">
-                Personalize URL Parameters
-              </button>
-            </div>
-
-            <div class="login-url-hint">
-              <p>
-                <strong>Dynamic URL Ready:</strong> Append
-                <code>?name=Name&amp;title=Special+Title&amp;age=20</code> to personalize this
-                entire streaming experience for anyone.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SCREEN 2: WHO'S WATCHING? PROFILES (#page-profiles)
-      ========================================================== -->
-      <section id="page-profiles" class="page" aria-labelledby="profilesHeading">
-        <div class="profiles-container">
-          <h1 id="profilesHeading" class="profiles-title">Who's watching?</h1>
-          <p class="profiles-subtitle" id="profilesSubtitle">
-            Choose a viewer profile to launch your curated celebration dashboard.
-          </p>
-
-          <div class="profile-grid" role="list">
-            <!-- Profile 1: Dynamic Honoree / Star Profile -->
-            <button
-              type="button"
-              class="profile-card"
-              id="profile-main"
-              data-profile-role="honoree"
-              role="listitem"
-            >
-              <div class="profile-avatar avatar-red">
-                <span class="profile-badge-vip">STAR</span>
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="profile-smiley" aria-hidden="true">
-                  <circle cx="33" cy="36" r="5.5" fill="white" />
-                  <circle cx="67" cy="36" r="5.5" fill="white" />
-                  <path d="M26 62 Q 50 82 74 62" stroke="white" stroke-width="5.5" stroke-linecap="round" fill="transparent" />
-                </svg>
-              </div>
-              <span class="profile-name" id="profileMainName">Guest of Honor</span>
-              <span class="profile-role-tag">Featured Honoree</span>
-            </button>
-
-            <!-- Profile 2: Inner Circle / Best Friends -->
-            <button
-              type="button"
-              class="profile-card"
-              data-profile-role="friends"
-              data-profile-label="Inner Circle"
-              role="listitem"
-            >
-              <div class="profile-avatar avatar-blue">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="profile-smiley" aria-hidden="true">
-                  <circle cx="33" cy="36" r="5.5" fill="white" />
-                  <circle cx="67" cy="36" r="5.5" fill="white" />
-                  <path d="M28 64 Q 50 78 72 64" stroke="white" stroke-width="5.5" stroke-linecap="round" fill="transparent" />
-                </svg>
-              </div>
-              <span class="profile-name">Inner Circle</span>
-              <span class="profile-role-tag">Friends &amp; Crew</span>
-            </button>
-
-            <!-- Profile 3: Family & VIPs -->
-            <button
-              type="button"
-              class="profile-card"
-              data-profile-role="family"
-              data-profile-label="Family & VIPs"
-              role="listitem"
-            >
-              <div class="profile-avatar avatar-gold">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="profile-smiley" aria-hidden="true">
-                  <circle cx="33" cy="36" r="5.5" fill="white" />
-                  <circle cx="67" cy="36" r="5.5" fill="white" />
-                  <path d="M30 63 Q 50 80 70 63" stroke="white" stroke-width="5.5" stroke-linecap="round" fill="transparent" />
-                </svg>
-              </div>
-              <span class="profile-name">Family &amp; VIPs</span>
-              <span class="profile-role-tag">All-Access Pass</span>
-            </button>
-
-            <!-- Profile 4: Guest Viewer -->
-            <button
-              type="button"
-              class="profile-card"
-              data-profile-role="guest"
-              data-profile-label="Guest Viewer"
-              role="listitem"
-            >
-              <div class="profile-avatar avatar-emerald">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="profile-smiley" aria-hidden="true">
-                  <circle cx="33" cy="36" r="5.5" fill="white" />
-                  <circle cx="67" cy="36" r="5.5" fill="white" />
-                  <path d="M30 65 Q 50 79 70 65" stroke="white" stroke-width="5.5" stroke-linecap="round" fill="transparent" />
-                </svg>
-              </div>
-              <span class="profile-name">Guest Viewer</span>
-              <span class="profile-role-tag">Instant Demo</span>
-            </button>
-          </div>
-
-          <div class="profiles-actions">
-            <button type="button" class="btn-nf-ghost" id="manageProfilesBtn">
-              Personalize Celebration Details
-            </button>
-            <button type="button" class="btn-nf-text" id="backToLoginBtn">
-              Back to Sign In
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SCREEN 3: STREAMING DASHBOARD (#page-browse)
-      ========================================================== -->
-      <section id="page-browse" class="page" aria-label="Streaming Catalog">
-        <!-- BILLBOARD HERO -->
-        <div class="browse-hero" id="heroSection">
-          <div
-            class="hero-bg-image"
-            id="heroBgImage"
-            style="background-image: url('images/sparkler-celebration.jpg')"
-          ></div>
-          <div class="hero-bg-vignette"></div>
-
-          <div class="hero-content">
-            <h1 class="hero-logo-text" id="heroTitleDisplay">THE CELEBRATION SPECIAL</h1>
-
-            <div class="hero-top10-row">
-              <span class="top10-badge">TOP 10 TODAY</span>
-              <span class="top10-text" id="heroTop10Subtext">
-                #1 in Celebrations &amp; Milestones &bull; Memflix Original
-              </span>
-            </div>
-
-            <div class="hero-meta-pills">
-              <span class="meta-match">99% Match</span>
-              <span class="meta-year">2026</span>
-              <span class="meta-maturity" id="heroMaturityBadge">ALL AGES</span>
-              <span class="meta-season" id="heroSeasonBadge">LIMITED SERIES</span>
-              <span class="meta-hd">4K ULTRA HD</span>
-              <span class="meta-hd">DOLBY ATMOS</span>
-            </div>
-
-            <p class="hero-desc" id="heroSynopsisDisplay">
-              An unforgettable anthology of shared laughter, late-night conversations, and golden
-              milestones. Every episode captures the moments, friendships, and quiet victories that
-              turn ordinary days into a timeless story worth replaying.
-            </p>
-
-            <div class="hero-starring-line" id="heroStarringLine">
-              <span>Starring:</span>
-              <strong id="heroStarringName">Guest of Honor, Inner Circle &amp; Friends</strong>
-            </div>
-
-            <div class="hero-buttons">
-              <button type="button" class="btn-play-hero" id="heroPlayBtn">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true">
-                  <path d="M6 4l15 8-15 8z"></path>
-                </svg>
-                <span>Play</span>
-              </button>
-              <button type="button" class="btn-info-hero" id="heroMoreInfoBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                <span>More Info</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- HORIZONTAL ROW CAROUSELS (16:9 WIDESCREEN) -->
-        <div class="browse-catalog">
-          <!-- ROW 1: EPISODES - SEASON HIGHLIGHTS -->
-          <section class="catalog-row" id="row-episodes" aria-labelledby="rowHeadingEpisodes">
-            <div class="row-header">
-              <div>
-                <h2 id="rowHeadingEpisodes" class="row-title">
-                  Season Highlights: <span id="rowSeasonSubtitle">Official Episode Guide</span>
-                </h2>
-              </div>
-              <div class="row-controls">
-                <button type="button" class="row-arrow" data-scroll-target="carousel-episodes" data-dir="-1" aria-label="Scroll Episodes Left">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button type="button" class="row-arrow" data-scroll-target="carousel-episodes" data-dir="1" aria-label="Scroll Episodes Right">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="carousel-track" id="carousel-episodes">
-              <!-- Populated dynamically from js/app.js -->
-            </div>
-          </section>
-
-          <!-- ROW 2: TOP 10 MOMENTS TODAY -->
-          <section class="catalog-row" id="row-top10" aria-labelledby="rowHeadingTop10">
-            <div class="row-header">
-              <div>
-                <h2 id="rowHeadingTop10" class="row-title">
-                  Top 10 Moments Today
-                </h2>
-              </div>
-              <div class="row-controls">
-                <button type="button" class="row-arrow" data-scroll-target="carousel-top10" data-dir="-1" aria-label="Scroll Top 10 Left">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button type="button" class="row-arrow" data-scroll-target="carousel-top10" data-dir="1" aria-label="Scroll Top 10 Right">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="carousel-track top10-track" id="carousel-top10">
-              <!-- Populated dynamically from js/app.js -->
-            </div>
-          </section>
-
-          <!-- ROW 3: MY LIST - CURATED KEEPSAKES -->
-          <section class="catalog-row" id="row-mylist" aria-labelledby="rowHeadingMyList">
-            <div class="row-header">
-              <div>
-                <h2 id="rowHeadingMyList" class="row-title">
-                  My List: Saved Celebration Specials
-                </h2>
-              </div>
-              <div class="row-controls">
-                <button type="button" class="row-arrow" data-scroll-target="carousel-mylist" data-dir="-1" aria-label="Scroll My List Left">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button type="button" class="row-arrow" data-scroll-target="carousel-mylist" data-dir="1" aria-label="Scroll My List Right">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="carousel-track" id="carousel-mylist">
-              <!-- Populated dynamically from js/app.js -->
-            </div>
-          </section>
-        </div>
-
-        <!-- STREAMING FOOTER -->
-        <footer class="nf-footer" role="contentinfo">
-          <div class="nf-footer-inner">
-            <div class="nf-footer-brand">
-              <span class="nf-brand-text">MEMFLIX</span>
-              <p class="nf-footer-tagline">
-                Universal Memory &amp; Celebration Streaming Platform &bull; Built for timeless milestones.
-              </p>
-            </div>
-            <div class="nf-footer-links">
-              <button type="button" class="nf-footer-link" id="footerCustomizeBtn">Personalize URL</button>
-              <button type="button" class="nf-footer-link" id="footerProfilesBtn">Switch Profile</button>
-              <button type="button" class="nf-footer-link" id="footerFinaleBtn">Launch Grand Finale</button>
-              <a href="https://github.com/4jeeh/memflix" target="_blank" rel="noopener noreferrer" class="nf-footer-link">GitHub Repository</a>
-            </div>
-            <div class="nf-footer-copy">
-              <span>&copy; 2026 Memflix Open-Source Celebration Project &bull; MIT License</span>
-            </div>
-          </div>
-        </footer>
-      </section>
-
-      <!-- =========================================================
-           SCREEN 4: INTERACTIVE CINEMA FEATURE PLAYER (#page-video)
-      ========================================================== -->
-      <section id="page-video" class="page" aria-labelledby="playerFeatureTitle">
-        <div class="cinema-player-shell">
-          <div class="cinema-topbar">
-            <button type="button" class="btn-nf-back" id="playerBackBtn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-              <span>Back to Browse</span>
-            </button>
-            <div class="cinema-now-playing">
-              <span class="nf-n-ribbon">M</span>
-              <span id="playerFeatureTitle">Now Playing: The Celebration Special</span>
-            </div>
-            <button type="button" class="btn-nf-ghost btn-sm" id="playerSkipToFinaleBtn">
-              Skip to Finale Fireworks &#9654;
-            </button>
-          </div>
-
-          <div class="cinema-viewport" id="cinemaViewport">
-            <div
-              class="cinema-slide-bg"
-              id="cinemaSlideBg"
-              style="background-image: url('images/sparkler-celebration.jpg')"
-            ></div>
-            <div class="cinema-vignette"></div>
-
-            <div class="cinema-caption-box">
-              <h2 class="cinema-slide-title" id="cinemaSlideTitle">THE CELEBRATION SPECIAL</h2>
-              <p class="cinema-chapter-pill" id="cinemaChapterPill">Chapter 1 of 4 &bull; The Golden Hour</p>
-              <p class="cinema-slide-subtitle" id="cinemaSlideSubtitle">
-                "Every great season is defined by the people who turn ordinary days into cinema."
-              </p>
-            </div>
-
-            <!-- End-of-Episode Overlay -->
-            <div class="cinema-end-overlay" id="videoOverlay">
-              <div class="cinema-end-card">
-                <h3 class="cinema-end-heading" id="cinemaEndHeading">Ready for the Grand Finale?</h3>
-                <p class="cinema-end-desc">
-                  Continue to the interactive celebration tribute and midnight fireworks display.
-                </p>
-                <div class="cinema-end-actions">
-                  <button type="button" class="btn-play-hero" id="toNextEp">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 4l15 8-15 8z"></path></svg>
-                    <span>Play Finale Fireworks</span>
-                  </button>
-                  <button type="button" class="btn-info-hero" id="videoReplay">
-                    <span>Replay Featurette</span>
-                  </button>
-                  <button type="button" class="btn-nf-ghost" id="videoBack">
-                    <span>Back to Browse</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cinema Player Controls Bar -->
-          <div class="cinema-controls-bar">
-            <button type="button" class="cinema-ctrl-btn" id="cinemaPlayPauseBtn" aria-label="Play or Pause">
-              <span id="cinemaPlayPauseLabel">Pause</span>
-            </button>
-            <button type="button" class="cinema-ctrl-btn" id="cinemaPrevSceneBtn" aria-label="Previous Scene">
-              Prev Chapter
-            </button>
-            <button type="button" class="cinema-ctrl-btn" id="cinemaNextSceneBtn" aria-label="Next Scene">
-              Next Chapter
-            </button>
-
-            <div class="cinema-progress-wrap" id="cinemaProgressWrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
-              <div class="cinema-progress-fill" id="cinemaProgressFill" style="width: 25%"></div>
-            </div>
-
-            <span class="cinema-timecode" id="cinemaTimecode">01 / 04</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SCREEN 5: GRAND FINALE & FIREWORKS (#page-finale)
-      ========================================================== -->
-      <section id="page-finale" class="page" aria-labelledby="finaleHeading">
-        <div class="ending-wrap">
-          <canvas id="fwCanvas" aria-hidden="true"></canvas>
-
-          <div class="ending-card">
-            <h1 id="finaleHeading" class="ending-title">
-              HERE'S TO <span id="endName">YOU</span>
-            </h1>
-
-            <p class="ending-series-tag" id="finaleMilestoneBadge">Season Finale &bull; Special Tribute</p>
-
-            <p class="ending-subtitle" id="finaleMessageText">
-              May this next chapter bring bold adventures, unforgettable wins, good health, and
-              stories worth streaming again and again.
-            </p>
-
-            <div class="ending-actions">
-              <button type="button" class="btn-play-hero" id="launchBurstBtn">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-                </svg>
-                <span>Launch Fireworks Encore</span>
-              </button>
-              <button type="button" class="btn-info-hero" id="finaleShareBtn">
-                <span>Personalize &amp; Share Link</span>
-              </button>
-              <button type="button" class="btn-nf-ghost" id="endingHome">
-                <span>Back to Browse</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =========================================================
-         MODAL 1: EPISODE / MORE INFO DETAIL MODAL (#epModal)
-    ========================================================== -->
-    <div class="nf-modal" id="epModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" data-ui="modal">
-      <div class="nf-modal-card">
-        <button type="button" class="nf-modal-close" id="modalClose" aria-label="Close Details Modal">
-          &times;
-        </button>
-
-        <div class="nf-modal-hero" id="modalMedia" style="background-image: url('images/golden-sunset.jpg')">
-          <div class="nf-modal-hero-vignette"></div>
-          <div class="nf-modal-hero-content">
-            <h2 class="nf-modal-title" id="modalTitle">The Golden Hour</h2>
-            <p class="nf-modal-badge-row">
-              <span class="nf-n-ribbon">M</span>
-              <span id="modalEpCode">Episode 1 &bull; 4K HDR</span>
-            </p>
-            <div class="nf-modal-hero-actions">
-              <button type="button" class="btn-play-hero btn-sm" id="modalPlayEpBtn">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 4l15 8-15 8z"></path></svg>
-                <span>Play Episode</span>
-              </button>
-              <button type="button" class="btn-info-hero btn-sm" id="modalToggleListBtn">
-                <span id="modalToggleListLabel">+ My List</span>
-              </button>
-              <button type="button" class="btn-nf-ghost btn-sm" id="modalNext">
-                <span>Next Episode &#9654;</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="nf-modal-body">
-          <div class="nf-modal-meta-row">
-            <span class="meta-match" id="modalMatch">99% Match</span>
-            <span class="meta-year">2026</span>
-            <span class="meta-maturity" id="modalDuration">24m</span>
-            <span class="meta-hd">HD</span>
-          </div>
-          <p class="nf-modal-desc" id="modalDesc">
-            Where the story begins: spontaneous plans, golden skies, and the spark of an unforgettable chapter.
-          </p>
-          <div class="nf-modal-credits">
-            <div><span>Starring:</span> <strong id="modalStarring">Guest of Honor &amp; Friends</strong></div>
-            <div><span>Genres:</span> <strong id="modalGenre">Heartwarming &bull; Milestone &bull; Anthology</strong></div>
-          </div>
-        </div>
-      </div>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="referrer" content="no-referrer">
+  <title>Memflix · Album kenangan</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="preload" href="fonts/fraunces-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.54-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="17" cy="15" rx="3" ry="2.7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+  </svg>
+  <audio id="music" src="audio/ambient-theme.mp3" preload="none" loop></audio>
+  <noscript>Aktifkan JavaScript untuk membuka album ini.</noscript>
+  <header class="wrap bar">
+    <span class="brand"><img src="images/favicon.svg" width="36" height="36" alt="">Memflix</span>
+    <div class="tools">
+      <button class="sound" aria-pressed="false"><svg><use href="#note"/></svg><span>Musik</span></button>
+      <button id="create"><svg><use href="#plus"/></svg>Buat album</button>
     </div>
-
-    <!-- =========================================================
-         MODAL 2: URL CUSTOMIZER & SHARE GENERATOR (#customizerModal)
-    ========================================================== -->
-    <div class="nf-modal" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="customizerModalTitle" aria-hidden="true" data-ui="modal">
-      <div class="nf-modal-card nf-customizer-card">
-        <button type="button" class="nf-modal-close" id="closeCustomizerBtn" aria-label="Close Personalizer Modal">
-          &times;
-        </button>
-
-        <div class="nf-customizer-body">
-          <h2 class="nf-customizer-title" id="customizerModalTitle">Personalize Celebration Link</h2>
-          <p class="nf-customizer-sub">
-            Customize the recipient's name, billboard feature title, and milestone age. Memflix updates
-            dynamically via URL query parameters with zero code changes required.
-          </p>
-
-          <form id="customizerForm">
-            <div class="nf-field">
-              <label for="inputCustomName" class="nf-label">Honoree Name (<code>?name=</code>)</label>
-              <input
-                type="text"
-                id="inputCustomName"
-                placeholder="e.g., Alex Rivera"
-                maxlength="40"
-              />
-            </div>
-
-            <div class="nf-field">
-              <label for="inputCustomTitle" class="nf-label">Billboard Feature Title (<code>?title=</code>)</label>
-              <input
-                type="text"
-                id="inputCustomTitle"
-                placeholder="e.g., The Birthday Special"
-                maxlength="60"
-              />
-            </div>
-
-            <div class="nf-field">
-              <label for="inputCustomAge" class="nf-label">Milestone Age / Season (<code>?age=</code>)</label>
-              <input
-                type="number"
-                id="inputCustomAge"
-                placeholder="e.g., 20"
-                min="1"
-                max="120"
-              />
-            </div>
-
-            <div class="nf-url-preview-box">
-              <span class="nf-label">Shareable URL Preview</span>
-              <code id="shareUrlPreview">https://4jeeh.github.io/memflix/</code>
-            </div>
-
-            <div class="nf-customizer-actions">
-              <button type="submit" class="btn-nf-red">Apply &amp; Copy Share Link</button>
-              <button type="button" class="btn-nf-ghost" id="resetDefaultParamsBtn">
-                Reset to Universal Default
-              </button>
-            </div>
-            <p class="nf-copy-feedback" id="copyFeedbackMsg" aria-live="polite"></p>
-          </form>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="status" hidden></p>
+    <section class="opening" aria-labelledby="title">
+      <div class="dedication">
+        <p class="hand" id="to"></p>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <div class="actions">
+          <button class="primary" id="start"><svg><use href="#play"/></svg>Putar cerita</button>
+          <button id="browse">Lihat album <svg class="down"><use href="#arrow"/></svg></button>
         </div>
       </div>
-    </div>
+      <div class="stack">
+        <button id="cover" class="print">
+          <span class="picture"></span>
+          <span class="caption hand"></span>
+          <svg class="heart" viewBox="0 0 54 48" aria-hidden="true">
+            <path d="M24 41C16 33 0 13 8 7c6-5 15 5 17 12C30 7 42-2 47 6c7 11-15 31-26 38m3-4C12 29 2 13 9 8m16 12C31 9 42 0 46 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section id="galeri" tabindex="-1" aria-labelledby="galleryTitle">
+      <div class="section-head">
+        <h2 id="galleryTitle">Rol film</h2>
+        <span id="count"></span>
+        <div class="tools" id="scrollTools">
+          <button class="icon" id="left" aria-label="Geser foto ke kiri"><svg class="back"><use href="#arrow"/></svg></button>
+          <button class="icon" id="right" aria-label="Geser foto ke kanan"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="strip"></div>
+      <button id="openLetter" class="letter-link"><svg><use href="#mail"/></svg> Baca surat penutup <svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+  <footer class="wrap"><span id="credit"></span><button id="makeAnother">Buat album sendiri <svg><use href="#arrow"/></svg></button></footer>
 
-    <script src="js/app.js"></script>
-  </body>
+  <dialog id="viewer" aria-label="Pemutar cerita">
+    <div class="viewer-inner">
+      <div class="bar">
+        <button id="exit"><svg class="back"><use href="#arrow"/></svg> Album</button>
+        <button class="sound" aria-pressed="false"><svg><use href="#note"/></svg><span>Musik</span></button>
+      </div>
+      <section id="scene">
+        <div class="picture" id="frame"></div>
+        <div class="scene-copy" aria-live="polite">
+          <span id="position"></span>
+          <h2 id="sceneTitle"></h2>
+          <p id="sceneText"></p>
+        </div>
+        <div class="controls">
+          <button class="icon" id="prev" aria-label="Foto sebelumnya"><svg class="back"><use href="#arrow"/></svg></button>
+          <button class="icon" id="toggle"><svg><use href="#play"/></svg></button>
+          <button class="icon" id="next" aria-label="Foto berikutnya"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <button id="skip"><svg><use href="#mail"/></svg> Surat penutup</button>
+      </section>
+      <section id="letter" hidden>
+        <article>
+          <h2 id="greeting" tabindex="-1"></h2>
+          <p id="message"></p>
+          <p id="signature" class="hand"></p>
+        </article>
+        <div class="actions">
+          <button id="replay"><svg><use href="#repeat"/></svg> Putar ulang</button>
+          <button id="return">Kembali ke album <svg><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <div class="bar">
+      <h2 id="editorTitle">Buat album</h2>
+      <button class="icon" id="cancel" aria-label="Tutup editor"><svg><use href="#close"/></svg></button>
+    </div>
+    <form id="compose">
+      <p>Ganti isi contoh ini dengan ceritamu. Siapa pun yang mendapat tautan bisa membaca pesan dan melihat alamat foto.</p>
+      <div class="fields">
+        <label>Untuk<input name="name" required></label>
+        <label>Dari<input name="from" required></label>
+        <label>Judul album<input name="title" required></label>
+        <label>Usia (opsional)<input name="age" type="number" min="1" max="130"></label>
+      </div>
+      <label>Pesan pembuka<textarea name="intro" rows="4" required></textarea></label>
+      <h3>Foto dan cerita</h3>
+      <p>Pilih foto yang tersedia atau tempel alamat gambar HTTPS yang bisa dibuka penerima. Foto pertama menjadi sampul.</p>
+      <div id="rows"></div>
+      <button id="add" type="button"><svg><use href="#plus"/></svg> Tambah foto</button>
+      <label>Surat penutup<textarea name="letter" rows="5" required></textarea></label>
+      <div class="share">
+        <div class="actions">
+          <button class="primary" type="submit"><svg><use href="#copy"/></svg>Salin tautan</button>
+          <button type="button" id="preview">Pratinjau <svg><use href="#arrow"/></svg></button>
+        </div>
+        <p role="status" id="feedback"></p>
+        <label id="fallback" hidden>Salin tautan ini secara manual<input readonly></label>
+      </div>
+    </form>
+    <template id="row">
+      <details>
+        <summary><span class="picture"></span><span class="row-title"></span><svg class="down"><use href="#arrow"/></svg></summary>
+        <div class="row-tools">
+          <button type="button" class="icon earlier" aria-label="Geser ke atas"><svg class="up"><use href="#arrow"/></svg></button>
+          <button type="button" class="icon later" aria-label="Geser ke bawah"><svg class="down"><use href="#arrow"/></svg></button>
+          <button type="button" class="remove">Hapus</button>
+        </div>
+        <label>Sumber foto<select></select></label>
+        <label hidden>Alamat gambar<input class="url" type="url" placeholder="https://"></label>
+        <label>Judul foto<input class="captionInput" required></label>
+        <label>Cerita (opsional)<textarea class="noteInput" rows="2"></textarea></label>
+      </details>
+    </template>
+  </dialog>
+</body>
 </html>
