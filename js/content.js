@@ -1,6 +1,6 @@
 export const defaults = {
-  name: 'Nara',
-  from: 'Dara',
+  name: 'Penerima',
+  from: 'Pengirim',
   title: 'Hari-hari kecil kita.',
   age: '',
   intro: 'Aku bongkar isi kamera lama kita dan menemukan foto-foto ini. Ternyata kita sering sekali lupa waktu kalau sudah bersama.',

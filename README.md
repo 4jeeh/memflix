@@ -57,7 +57,7 @@ Aplikasi statis ini tidak memiliki akun, penyimpanan draf permanen, atau layanan
 
 Pakai foto yang boleh dibagikan dan hindari alamat yang memerlukan login atau akan kedaluwarsa. Uji tautan di jendela privat sebelum dikirim. Jika aplikasi pesan memotong tautan panjang, singkat cerita atau kurangi jumlah foto.
 
-Tautan lama seperti [contoh ini](http://127.0.0.1:8080/?name=Alex&title=Hari+Alex&age=20) tetap menerima `name`, `title`, dan `age` (1-130). Isi album selain parameter tersebut mengikuti contoh bawaan.
+Tautan lama seperti [contoh ini](http://127.0.0.1:8080/?name=Penerima&title=Hari+Istimewa&age=20) tetap menerima `name`, `title`, dan `age` (1-130). Isi album selain parameter tersebut mengikuti contoh bawaan.
 
 ## Pengembangan
 

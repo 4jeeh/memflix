@@ -47,8 +47,8 @@ async function fits(page) {
 }
 
 async function recipient(page) {
-  await page.goto(base + '?name=Rani&age=25&title=Jalan+Pagi')
-  assert.equal(await page.textContent('#to'), 'Untuk Rani,')
+  await page.goto(base + '?name=Penerima&age=25&title=Jalan+Pagi')
+  assert.equal(await page.textContent('#to'), 'Untuk Penerima,')
   assert.equal(await page.isVisible('#create'), false)
   await fits(page)
   await page.click('header .sound')
@@ -74,7 +74,7 @@ async function recipient(page) {
     if (i === 4) await page.click('#exit')
   }
   await page.click('#next')
-  assert.match(await page.textContent('#greeting'), /25, Rani/)
+  assert.match(await page.textContent('#greeting'), /25, Penerima/)
   await fits(page)
   await page.click('#replay')
   assert.equal(await page.textContent('#position'), '1 / 6')
@@ -88,7 +88,7 @@ async function creator(page) {
   await page.goto(base)
   await page.click('#create')
   await fits(page)
-  await page.fill('[name=name]', 'Nia & Lia')
+  await page.fill('[name=name]', 'Tamu A & Tamu B')
   await page.fill('[name=letter]', 'Sampai jumpa! ❤')
   await page.locator('summary').first().click()
   await page.locator('.later').first().click()
@@ -118,8 +118,8 @@ async function creator(page) {
   assert.equal(preview.url(), link)
   await preview.close()
   await page.goto(link)
-  await page.waitForFunction(() => document.querySelector('#to').textContent === 'Untuk Nia & Lia,')
-  assert.equal(await page.textContent('#to'), 'Untuk Nia & Lia,')
+  await page.waitForFunction(() => document.querySelector('#to').textContent === 'Untuk Tamu A & Tamu B,')
+  assert.equal(await page.textContent('#to'), 'Untuk Tamu A & Tamu B,')
   assert.equal(await page.textContent('#cover .caption'), photos[1].title)
   await page.click('#browse')
   assert.equal(page.url(), link)

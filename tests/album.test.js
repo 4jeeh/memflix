@@ -8,9 +8,9 @@ const open = path => readLink(new URL(path, base))
 
 test('album contoh dan tautan lama punya pintu masuk berbeda', () => {
   assert.equal(open('').demo, true)
-  const { demo, album } = open('?name=Rani&title=Jalan+Pagi&age=25')
+  const { demo, album } = open('?name=Penerima&title=Jalan+Pagi&age=25')
   assert.equal(demo, false)
-  assert.equal(album.name, 'Rani')
+  assert.equal(album.name, 'Penerima')
   assert.equal(album.title, 'Jalan Pagi')
   assert.equal(album.age, '25')
 })
@@ -26,7 +26,7 @@ test('nama dan usia tetap dibatasi saat melewati formulir', () => {
 })
 
 test('tautan tersimpan di fragmen tanpa membawa parameter lama', () => {
-  const album = normalize({ name: 'Nia & Dini', letter: 'Foto #2?\n100% ❤', age: '30',
+  const album = normalize({ name: 'Tamu A & Tamu B', letter: 'Foto #2?\n100% ❤', age: '30',
     photos: [['pagi'], ['https://example.org/demo.jpg?a=2&b=1', 'Untukmu', ''], ['kopi', 'Kopi', 'Pesan']] })
   const target = new URL(shareLink(base + '?name=Old#other', album))
   assert.equal(target.search, '')
@@ -51,7 +51,7 @@ test('tautan terpotong ditandai sebagai contoh dan tidak merusak album', () => {
 })
 
 test('foto yang tidak valid tidak diam-diam mengubah urutan hadiah', () => {
-  const data = { name: 'Eka', photos: [['kopi'], ['javascript:alert(1)']] }
+  const data = { name: 'Contoh', photos: [['kopi'], ['javascript:alert(1)']] }
   assert.ok(open('#album=' + encodeURIComponent(JSON.stringify(data))).invalid)
 })
 
